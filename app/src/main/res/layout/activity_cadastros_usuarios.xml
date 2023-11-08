@@ -26,29 +26,29 @@
         android:layout_height="38dp" />
 
     <EditText
-        android:id="@+id/textNomeCadastro"
+        android:id="@+id/txtinpedtCEP"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:ems="10"
-        android:hint="Digite seu nome"
+        android:hint="Informe seu nome"
         android:inputType="text"
         android:textColor="@color/quad" />
 
     <EditText
-        android:id="@+id/textEmailAddress"
+        android:id="@+id/txtinpedtLogradouro"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:ems="10"
-        android:hint="Digite seu e-mail"
+        android:hint="Informe seu e-mail"
         android:inputType="textEmailAddress"
         android:textColor="@color/quad" />
 
     <EditText
-        android:id="@+id/textSenhaCadastro"
+        android:id="@+id/txtinpedtComplemento"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:ems="10"
-        android:hint="Informe uma senha"
+        android:hint="Informe sua senha"
         android:inputType="textPassword"
         android:textColor="@color/quad" />
 
@@ -76,6 +76,8 @@
             android:layout_height="wrap_content"
             android:text="Cliente"
             android:textColor="@color/black"
+            android:textColorHighlight="@color/secundaria"
+            android:textColorHint="@color/quad"
             android:textColorLink="@color/secundaria" />
 
         <RadioButton
@@ -84,12 +86,14 @@
             android:layout_height="wrap_content"
             android:text="Empresa"
             android:textColor="@color/black"
+            android:textColorHighlight="@color/secundaria"
             android:textColorLink="@color/secundaria" />
 
         <TextView
             android:id="@+id/textView11"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content" />
+            android:layout_height="wrap_content"
+            android:textColorHighlight="@color/secundaria" />
     </RadioGroup>
 
     <Button
@@ -98,7 +102,7 @@
         android:layout_height="wrap_content"
         android:backgroundTint="@color/secundaria"
         android:padding="16dp"
-        android:text="Cadastrar"
+        android:text="Próximo"
         android:textColor="@color/white"
         android:textSize="12sp"
         android:theme="@style/botaoPadrao"
