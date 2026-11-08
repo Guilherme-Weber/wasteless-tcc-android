@@ -20,6 +20,7 @@ import com.squareup.picasso.Picasso;
 import java.util.List;
 import java.util.Locale;
 
+/** Adapter do RecyclerView que exibe a lista de produtos (cardápio e tela da empresa). */
 public class AdapterProduto extends RecyclerView.Adapter<AdapterProduto.MyViewHolder> {
     private List<Produto> produtos;
     private Context context;

@@ -20,6 +20,10 @@ import com.guilhermeweber.wasteless.R;
 import com.guilhermeweber.wasteless.activity.activity.SplashActivity;
 
 
+/**
+ * Serviço que recebe as mensagens do Firebase Cloud Messaging e as exibe como
+ * notificação; ao tocar na notificação o app é aberto pela {@link SplashActivity}.
+ */
 public class MyFirebaseMessagingService extends FirebaseMessagingService {
     @Override
     public void onMessageReceived(RemoteMessage remoteMessage) {

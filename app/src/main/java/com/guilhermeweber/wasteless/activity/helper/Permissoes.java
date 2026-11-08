@@ -10,6 +10,7 @@ import androidx.core.content.ContextCompat;
 import java.util.ArrayList;
 import java.util.List;
 
+/** Solicita em tempo de execução as permissões do Android que ainda não foram concedidas. */
 public class Permissoes {
 
     public static boolean validarPermissoes(String[] permissoes, Activity activity, int requestCode) {

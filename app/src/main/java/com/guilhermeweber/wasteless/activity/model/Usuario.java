@@ -27,6 +27,15 @@ import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Usuário do aplicativo (cliente ou empresa) e métodos de apoio à sessão.
+ * <p>
+ * A conta é criada no Firebase Authentication (e-mail e senha) e os dados do perfil
+ * são gravados no Realtime Database em {@code usuarios/{uid}}. O campo {@code tipo}
+ * define o perfil: {@code "U"} para cliente e {@code "E"} para empresa.
+ * A senha só é usada no cadastro e no login; o {@code @Exclude} em
+ * {@link #getSenha()} impede que ela seja gravada no banco de dados.
+ */
 public class Usuario implements Serializable {
     private String id;
     private String urlImagem;
@@ -41,16 +50,34 @@ public class Usuario implements Serializable {
         EmpresasFavoritas = new ArrayList<Empresa>();
     }
 
+    /**
+     * Retorna o usuário da sessão atual do Firebase Authentication.
+     *
+     * @return o usuário autenticado ou {@code null} se ninguém estiver logado
+     */
     public static FirebaseUser getUsuarioAtual() {
         FirebaseAuth usuario = ConfigFirebase.getFireAuth();
         return usuario.getCurrentUser();
     }
 
+    /**
+     * Retorna o UID do usuário logado, usado como chave nos nós do Realtime Database.
+     * Deve ser chamado apenas quando existe uma sessão ativa.
+     *
+     * @return UID do usuário autenticado
+     */
     public static String getIdUsuario() {
         FirebaseAuth auth = ConfigFirebase.getFireAuth();
         return auth.getCurrentUser().getUid();
     }
 
+    /**
+     * Atualiza o nome de exibição ({@code displayName}) no perfil do Firebase
+     * Authentication. A atualização é assíncrona; falhas são apenas registradas no log.
+     *
+     * @param nome novo nome de exibição
+     * @return {@code true} se a solicitação foi enviada, {@code false} em caso de exceção
+     */
     public static boolean updateUserName(String nome) {
         try {
             FirebaseUser user = getUsuarioAtual();
@@ -71,6 +98,16 @@ public class Usuario implements Serializable {
         }
     }
 
+    /**
+     * Lê o perfil do usuário logado em {@code usuarios/{uid}} e abre a tela inicial
+     * correspondente ao tipo: {@link EmpresaActivity} para empresas ({@code "E"}) e
+     * {@link HomeActivity} para clientes.
+     * <p>
+     * Se o perfil não existir ou estiver sem tipo (por exemplo, cadastro interrompido),
+     * faz o logout e volta para a {@link AutentificacaoActivity}.
+     *
+     * @param activity activity a partir da qual a próxima tela será aberta
+     */
     public static void redirectUser(Activity activity) {
 
         DatabaseReference userRef = ConfigFirebase.getFirebase().child("usuarios").child(getUsuarioAtual().getUid());
@@ -108,12 +145,20 @@ public class Usuario implements Serializable {
         });
     }
 
+    /** Grava (ou sobrescreve) os dados do usuário em {@code usuarios/{id}}. */
     public void salvar() {
         DatabaseReference fireRef = ConfigFirebase.getFirebase();
         DatabaseReference usuarios = fireRef.child("usuarios").child(getId());
         usuarios.setValue(this);
     }
 
+    /**
+     * Adiciona a empresa aos favoritos ou a remove, se já estiver lá, e salva o usuário.
+     *
+     * @param empresa empresa a adicionar ou remover
+     * @param context contexto usado para exibir a mensagem
+     * @return {@code "1"} se a empresa foi removida ou {@code "2"} se foi adicionada
+     */
     public String manageEmpresaFavorita(Empresa empresa, Context context) {
         String result;
         if (EmpresasFavoritas.contains(empresa)) {

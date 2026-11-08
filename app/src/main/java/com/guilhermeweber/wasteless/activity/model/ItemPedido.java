@@ -2,6 +2,7 @@ package com.guilhermeweber.wasteless.activity.model;
 
 import java.io.Serializable;
 
+/** Item de um pedido: produto, quantidade e preço. */
 public class ItemPedido implements Serializable {
 
     private String idProduto;

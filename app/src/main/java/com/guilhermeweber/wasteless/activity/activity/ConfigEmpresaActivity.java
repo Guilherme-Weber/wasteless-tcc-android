@@ -55,6 +55,10 @@ import retrofit2.Retrofit;
 import retrofit2.converter.gson.GsonConverterFactory;
 
 
+/**
+ * Configurações da empresa: dados cadastrais, endereço (com consulta de CEP), tipo
+ * de comida, tempo de entrega, chave Pix e imagem de perfil (Firebase Storage).
+ */
 public class ConfigEmpresaActivity extends AppCompatActivity implements View.OnClickListener {
     private static final int SELECAO_GALERIA = 200;
     private final String URL = "https://viacep.com.br/ws/";
@@ -384,6 +388,10 @@ public class ConfigEmpresaActivity extends AppCompatActivity implements View.OnC
         }
     }
 
+    /**
+     * Encerra a sessão do usuário no Firebase Authentication ({@code signOut()}) e
+     * volta para a {@link AutentificacaoActivity}.
+     */
     private void deslogarUsuario() {
         try {
             //desloga o usuario atual

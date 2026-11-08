@@ -13,6 +13,13 @@ import com.google.firebase.messaging.FirebaseMessaging;
 import com.guilhermeweber.wasteless.R;
 import com.guilhermeweber.wasteless.activity.model.Usuario;
 
+/**
+ * Tela de abertura do aplicativo (activity inicial).
+ * <p>
+ * Obtém o token do Firebase Cloud Messaging, inscreve o aparelho no tópico
+ * {@code "Main"} para receber notificações e, após 3 segundos, decide o destino do
+ * usuário conforme o estado da sessão do Firebase Authentication.
+ */
 public class SplashActivity extends AppCompatActivity {
 
     @Override
@@ -54,6 +61,11 @@ public class SplashActivity extends AppCompatActivity {
         }, 3000);
     }
 
+    /**
+     * Verifica a sessão atual: se há um usuário autenticado, redireciona para a tela
+     * do seu perfil ({@link Usuario#redirectUser}); caso contrário, abre a
+     * {@link AutentificacaoActivity}.
+     */
     private void abrirAutenticacao() {
 
         Usuario usuario = new Usuario();

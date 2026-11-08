@@ -34,6 +34,7 @@ import com.guilhermeweber.wasteless.activity.model.Usuario;
 import java.util.ArrayList;
 import java.util.List;
 
+/** Lista as empresas marcadas como favoritas pelo cliente. */
 public class FavoritosActivity extends AppCompatActivity {
     String contact = "+55 41 99844-2385";
     private FirebaseAuth auth;
@@ -142,6 +143,10 @@ public class FavoritosActivity extends AppCompatActivity {
         startActivity(new Intent(FavoritosActivity.this, ConfigUsuarioActivity.class));
     }
 
+    /**
+     * Encerra a sessão do usuário no Firebase Authentication ({@code signOut()}) e
+     * volta para a {@link AutentificacaoActivity}.
+     */
     private void deslogarUsuario() {
         try {
             //desloga o usuario atual

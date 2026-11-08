@@ -8,6 +8,7 @@ import android.widget.AdapterView;
 
 import androidx.recyclerview.widget.RecyclerView;
 
+/** Detecta toques simples e longos nos itens de um RecyclerView. */
 public class RecyclerItemClickListener implements RecyclerView.OnItemTouchListener {
     GestureDetector mGestureDetector;
     private OnItemClickListener mListener;

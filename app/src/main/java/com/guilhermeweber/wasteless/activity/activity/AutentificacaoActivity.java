@@ -33,6 +33,22 @@ import com.guilhermeweber.wasteless.activity.helper.ConfigFirebase;
 import com.guilhermeweber.wasteless.activity.helper.Permissoes;
 import com.guilhermeweber.wasteless.activity.model.Usuario;
 
+/**
+ * Tela de login do aplicativo.
+ * <p>
+ * Fluxo de autenticação:
+ * <ol>
+ *   <li>Se já existe uma sessão do Firebase Authentication
+ *       ({@link Usuario#getUsuarioAtual()} diferente de {@code null}), o usuário é
+ *       redirecionado direto para a tela do seu perfil por {@link Usuario#redirectUser}.</li>
+ *   <li>Solicita as permissões usadas pelo app (notificações, imagens e internet).</li>
+ *   <li>Valida se e-mail e senha foram preenchidos e chama
+ *       {@code FirebaseAuth.signInWithEmailAndPassword}.</li>
+ *   <li>Em caso de sucesso redireciona conforme o tipo do usuário; em caso de falha
+ *       converte as exceções do Firebase em mensagens para o usuário.</li>
+ * </ol>
+ * O botão "Cadastrar" abre a {@link CadastrosUsuariosActivity}.
+ */
 public class AutentificacaoActivity extends AppCompatActivity {
     private static final int PERMISSION_REQUEST_CODE = 200;
     private String[] permissoes = new String[]{Manifest.permission.INTERNET};
@@ -59,6 +75,19 @@ public class AutentificacaoActivity extends AppCompatActivity {
         }
     });
 
+    /**
+     * Verifica a sessão atual, solicita as permissões e configura os botões de
+     * login e de cadastro.
+     * <p>
+     * Erros tratados no login:
+     * <ul>
+     *   <li>{@code FirebaseAuthInvalidUserException}: e-mail não cadastrado;</li>
+     *   <li>{@code FirebaseAuthInvalidCredentialsException}: e-mail ou senha inválidos;</li>
+     *   <li>demais exceções: mensagem genérica com o detalhe do erro.</li>
+     * </ul>
+     *
+     * @param savedInstanceState estado salvo da activity, quando recriada
+     */
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -156,6 +185,7 @@ public class AutentificacaoActivity extends AppCompatActivity {
         });
     }
 
+    /** Associa os campos e botões do layout {@code activity_autentificacao}. */
     private void inicializarComponentes() {
 
         campoEmail = findViewById(R.id.editTextEmailLogin);

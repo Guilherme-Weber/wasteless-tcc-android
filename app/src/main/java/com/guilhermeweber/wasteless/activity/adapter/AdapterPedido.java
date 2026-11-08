@@ -15,6 +15,7 @@ import com.guilhermeweber.wasteless.activity.model.Pedido;
 import java.util.ArrayList;
 import java.util.List;
 
+/** Adapter do RecyclerView que exibe a lista de pedidos. */
 public class AdapterPedido extends RecyclerView.Adapter<AdapterPedido.MyViewHolder> {
     private List<Pedido> pedidos;
 

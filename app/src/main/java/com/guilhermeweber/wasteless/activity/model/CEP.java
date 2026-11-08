@@ -3,6 +3,7 @@ package com.guilhermeweber.wasteless.activity.model;
 import com.google.gson.annotations.Expose;
 import com.google.gson.annotations.SerializedName;
 
+/** Endereço retornado pela consulta de CEP no ViaCEP. */
 public class CEP {
     @SerializedName("cep")
     @Expose

@@ -48,6 +48,11 @@ import java.util.Random;
 
 import dmax.dialog.SpotsDialog;
 
+/**
+ * Tela de pagamento do pedido: exibe o valor total e as opções de pagamento
+ * (incluindo Pix) e confirma o pedido. O pagamento é simulado, sem integração com
+ * meios de pagamento reais.
+ */
 public class PagamentoActivity extends AppCompatActivity {
     String contact = "+55 41 99844-2385";
     String urlImage = "https://media.discordapp.net/attachments/831903573469560892/1181038360953896990/Screenshot_20231203-220329_Mercado_Pago.jpg?ex=657f9aaf&is=656d25af&hm=d60022a52cc6291554ec6aa5416798b9267cea150c1d398fbab2b9346142639a&=&format=webp&width=660&height=671";
@@ -379,6 +384,10 @@ public class PagamentoActivity extends AppCompatActivity {
         startActivity(new Intent(this, ConfigUsuarioActivity.class));
     }
 
+    /**
+     * Encerra a sessão do usuário no Firebase Authentication ({@code signOut()}) e
+     * volta para a {@link AutentificacaoActivity}.
+     */
     private void deslogarUsuario() {
         try {
             //desloga o usuario atual

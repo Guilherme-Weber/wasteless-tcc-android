@@ -43,6 +43,7 @@ import java.util.List;
 
 import dmax.dialog.SpotsDialog;
 
+/** Pedidos recebidos pela empresa, com a opção de finalizá-los. */
 public class PedidoActivity extends AppCompatActivity {
     String contact = "+55 41 99844-2385";
     private FirebaseAuth auth;
@@ -227,6 +228,10 @@ public class PedidoActivity extends AppCompatActivity {
         }
     }
 
+    /**
+     * Encerra a sessão do usuário no Firebase Authentication ({@code signOut()}) e
+     * volta para a {@link AutentificacaoActivity}.
+     */
     private void deslogarUsuario() {
         try {
             //desloga o usuario atual

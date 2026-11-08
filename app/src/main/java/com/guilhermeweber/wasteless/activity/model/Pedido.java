@@ -7,6 +7,11 @@ import java.io.Serializable;
 import java.util.HashMap;
 import java.util.List;
 
+/**
+ * Pedido feito por um cliente a uma empresa. Enquanto está em aberto fica em
+ * {@code pedido_usuario/{idEmpresa}/{idUsuario}}; depois de confirmado vai para
+ * {@code pedido} e {@code pedido_usuario_terminado}.
+ */
 public class Pedido implements Serializable {
 
     private String idUsuario;

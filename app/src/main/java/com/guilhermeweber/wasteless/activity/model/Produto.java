@@ -3,6 +3,7 @@ package com.guilhermeweber.wasteless.activity.model;
 import com.google.firebase.database.DatabaseReference;
 import com.guilhermeweber.wasteless.activity.helper.ConfigFirebase;
 
+/** Produto excedente oferecido por uma empresa, com preço original e preço reduzido. */
 public class Produto {
 
     private String idEmpresa;

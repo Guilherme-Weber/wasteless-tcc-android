@@ -24,6 +24,15 @@ import retrofit2.Response;
 import retrofit2.Retrofit;
 import retrofit2.converter.gson.GsonConverterFactory;
 
+/**
+ * Segunda etapa do cadastro: endereço e chave Pix.
+ * <p>
+ * Recebe o {@link Usuario} criado na {@link CadastrosUsuariosActivity} (a conta já
+ * existe no Firebase Authentication). Para clientes ({@code "U"}) o cadastro é
+ * concluído imediatamente; para empresas ({@code "E"}) o endereço é preenchido pela
+ * consulta do CEP no ViaCEP (Retrofit) e os dados da {@link Empresa} também são
+ * gravados. Ao final, abre a tela inicial correspondente ao tipo de usuário.
+ */
 public class CadastroEnderecoActivity extends AppCompatActivity {
     private final String URL = "https://viacep.com.br/ws/";
     Usuario usuario = new Usuario();
@@ -87,6 +96,11 @@ public class CadastroEnderecoActivity extends AppCompatActivity {
         });
     }
 
+    /**
+     * Valida o campo de CEP antes da consulta.
+     *
+     * @return {@code true} se o CEP foi informado com 8 dígitos
+     */
     private Boolean validarCampos() {
 
         Boolean status = true;
@@ -104,6 +118,11 @@ public class CadastroEnderecoActivity extends AppCompatActivity {
         return status;
     }
 
+    /**
+     * Conclui o cadastro: grava o {@link Usuario} em {@code usuarios/{uid}} e, se for
+     * empresa, grava a {@link Empresa} em {@code empresa/{uid}}. Depois abre a
+     * {@link EmpresaActivity} ou a {@link HomeActivity}.
+     */
     private void cadastroUser() {
 
         String Logradouro = txtLogradouro.getText().toString();
@@ -144,6 +163,13 @@ public class CadastroEnderecoActivity extends AppCompatActivity {
         }
     }
 
+    /**
+     * Bloqueia o botão voltar para que o usuário não abandone o cadastro pela metade.
+     *
+     * @param keyCode código da tecla pressionada
+     * @param event   evento da tecla
+     * @return sempre {@code false}
+     */
     @Override
     public boolean onKeyDown(int keyCode, KeyEvent event) {
         if (keyCode == KeyEvent.KEYCODE_BACK)
@@ -152,6 +178,7 @@ public class CadastroEnderecoActivity extends AppCompatActivity {
         return false;
     }
 
+    /** Consulta o CEP no webservice ViaCEP e preenche os campos de endereço. */
     private void consultarCEP() {
         String sCep = txtCEP.getText().toString().trim();
 

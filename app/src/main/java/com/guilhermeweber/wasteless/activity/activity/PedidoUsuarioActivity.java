@@ -34,6 +34,7 @@ import java.util.List;
 
 import dmax.dialog.SpotsDialog;
 
+/** Histórico de pedidos do cliente, com o status de cada pedido. */
 public class PedidoUsuarioActivity extends AppCompatActivity {
     String contact = "+55 41 99844-2385";
     private FirebaseAuth auth;
@@ -144,6 +145,10 @@ public class PedidoUsuarioActivity extends AppCompatActivity {
         startActivity(new Intent(PedidoUsuarioActivity.this, ConfigUsuarioActivity.class));
     }
 
+    /**
+     * Encerra a sessão do usuário no Firebase Authentication ({@code signOut()}) e
+     * volta para a {@link AutentificacaoActivity}.
+     */
     private void deslogarUsuario() {
         try {
             //desloga o usuario atual

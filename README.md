@@ -70,7 +70,7 @@ Demais telas em [`docs/screenshots`](docs/screenshots). Os protótipos iniciais 
 ## Estrutura do repositório
 
 ```
-tcc-wasteless/
+wasteless-tcc-android/
 ├── app/                            # Módulo Android
 │   └── src/main/java/com/guilhermeweber/wasteless/activity/
 │       ├── activity/               # Telas (Activities)
@@ -80,6 +80,7 @@ tcc-wasteless/
 │       └── model/                  # Modelos (Usuario, Empresa, Produto, Pedido...)
 ├── docs/
 │   ├── artigo-tcc-wasteless.docx   # Artigo do TCC
+│   ├── autenticacao.md             # Fluxo de login, cadastro e sessão
 │   ├── apresentacao-wasteless.pptx # Apresentação inicial
 │   ├── business-model-canvas.pdf
 │   ├── diagramas/                  # Casos de uso, árvore do banco e BM Canvas
@@ -89,12 +90,16 @@ tcc-wasteless/
 └── settings.gradle
 ```
 
+## Download
+
+O APK pronto para instalação está na página de [Releases](https://github.com/Guilherme-Weber/wasteless-tcc-android/releases). Ele é assinado com a chave de debug e serve para demonstração; é preciso permitir a instalação de apps de fontes desconhecidas.
+
 ## Como executar
 
 **Pré-requisitos:** Android Studio (versão recente), JDK 17 e um dispositivo ou emulador com Android 8.0 (API 26) ou superior.
 
 ```bash
-git clone https://github.com/Guilherme-Weber/tcc-wasteless.git
+git clone https://github.com/Guilherme-Weber/wasteless-tcc-android.git
 ```
 
 1. Abra o projeto no Android Studio e aguarde a sincronização do Gradle.
@@ -106,6 +111,10 @@ Ou, pela linha de comando:
 ```bash
 ./gradlew assembleDebug
 ```
+
+## Documentação do código
+
+As classes do aplicativo têm comentários Javadoc, com destaque para o fluxo de autenticação (`ConfigFirebase`, `Usuario`, `SplashActivity`, `AutentificacaoActivity` e as telas de cadastro). O funcionamento do login, do cadastro, da sessão e do logout está descrito em [`docs/autenticacao.md`](docs/autenticacao.md).
 
 ## Autores
 

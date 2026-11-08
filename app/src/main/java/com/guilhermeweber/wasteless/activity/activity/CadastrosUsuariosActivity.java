@@ -27,6 +27,16 @@ import com.guilhermeweber.wasteless.activity.model.Usuario;
 import com.santalu.maskedittext.MaskEditText;
 
 
+/**
+ * Primeira etapa do cadastro de usuários (clientes e empresas).
+ * <p>
+ * Valida nome, e-mail, senha, confirmação de senha, telefone, tipo de cadastro e
+ * aceite dos termos de uso. Com tudo válido, cria a conta no Firebase Authentication
+ * com {@code createUserWithEmailAndPassword}, guarda o UID gerado em
+ * {@link Usuario#setId(String)} e envia o objeto {@link Usuario} para a
+ * {@link CadastroEnderecoActivity}, que conclui o cadastro gravando os dados no
+ * Realtime Database.
+ */
 public class CadastrosUsuariosActivity extends AppCompatActivity {
     //Site com os "termos"
     String urlTermos = "https://drive.google.com/file/d/1PjT2IWbV7eJ_x8SM7sdm0c0QNndR_y8L/view?usp=drivesdk";
@@ -39,6 +49,14 @@ public class CadastrosUsuariosActivity extends AppCompatActivity {
     private CheckBox checkBoxTermos;
     private TextView textTermos;
 
+    /**
+     * Compara duas strings caractere por caractere.
+     * Usado para conferir se a senha e a confirmação de senha são iguais.
+     *
+     * @param str1 primeira string
+     * @param str2 segunda string
+     * @return {@code true} se as duas strings forem idênticas
+     */
     public static boolean stringCompare(String str1, String str2) {
 
         int l1 = str1.length();
@@ -61,6 +79,19 @@ public class CadastrosUsuariosActivity extends AppCompatActivity {
         }
     }
 
+    /**
+     * Configura o link dos termos de uso e o botão de cadastro.
+     * <p>
+     * Erros tratados na criação da conta:
+     * <ul>
+     *   <li>{@code FirebaseAuthWeakPasswordException}: senha fraca (menos de 6 caracteres);</li>
+     *   <li>{@code FirebaseAuthInvalidCredentialsException}: e-mail em formato inválido;</li>
+     *   <li>{@code FirebaseAuthUserCollisionException}: e-mail já cadastrado;</li>
+     *   <li>demais exceções: mensagem genérica com o detalhe do erro.</li>
+     * </ul>
+     *
+     * @param savedInstanceState estado salvo da activity, quando recriada
+     */
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -188,10 +219,16 @@ public class CadastrosUsuariosActivity extends AppCompatActivity {
         });
     }
 
+    /**
+     * Retorna o tipo de cadastro escolhido.
+     *
+     * @return {@code "U"} para cliente (usuário) ou {@code "E"} para empresa
+     */
     public String verificaUsuario() {
         return cliente.isChecked() ? "U" : "E";
     }
 
+    /** Associa os campos e botões do layout {@code activity_cadastros_usuarios}. */
     private void inicializarComponentes() {
 
         textTermos = findViewById(R.id.textTermos);

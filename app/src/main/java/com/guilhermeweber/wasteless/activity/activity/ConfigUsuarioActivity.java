@@ -40,6 +40,11 @@ import java.util.List;
 
 import de.hdodenhof.circleimageview.CircleImageView;
 
+/**
+ * Configurações do cliente: nome, telefone e imagem de perfil (Firebase Storage).
+ * O nome também é atualizado no perfil do Firebase Authentication
+ * ({@link Usuario#updateUserName(String)}).
+ */
 public class ConfigUsuarioActivity extends AppCompatActivity implements View.OnClickListener {
     private static final int SELECAO_GALERIA = 200;
     String contact = "+55 41 99844-2385";
@@ -234,6 +239,10 @@ public class ConfigUsuarioActivity extends AppCompatActivity implements View.OnC
         startActivity(new Intent(ConfigUsuarioActivity.this, PedidoUsuarioActivity.class));
     }
 
+    /**
+     * Encerra a sessão do usuário no Firebase Authentication ({@code signOut()}) e
+     * volta para a {@link AutentificacaoActivity}.
+     */
     private void deslogarUsuario() {
         try {
             //desloga o usuario atual

@@ -41,6 +41,10 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 
+/**
+ * Cadastro de produtos pela empresa: nome, descrição, preços, horário de retirada
+ * ("de/até") e imagem do produto (Firebase Storage).
+ */
 public class NovoProdutoEmpresaActivity extends AppCompatActivity implements View.OnClickListener {
     private static final int SELECAO_GALERIA = 200;
     String contact = "+55 41 99844-2385";
@@ -276,6 +280,10 @@ public class NovoProdutoEmpresaActivity extends AppCompatActivity implements Vie
         }
     }
 
+    /**
+     * Encerra a sessão do usuário no Firebase Authentication ({@code signOut()}) e
+     * volta para a {@link AutentificacaoActivity}.
+     */
     private void deslogarUsuario() {
         try {
             //desloga o usuario atual

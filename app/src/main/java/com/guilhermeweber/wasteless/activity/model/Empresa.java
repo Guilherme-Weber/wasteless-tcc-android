@@ -5,6 +5,11 @@ import com.guilhermeweber.wasteless.activity.helper.ConfigFirebase;
 
 import java.io.Serializable;
 
+/**
+ * Empresa (panificadora ou padaria) cadastrada no app. É gravada no Realtime
+ * Database em {@code empresa/{uid}}, usando o mesmo UID do Firebase Authentication
+ * da conta que a cadastrou.
+ */
 public class Empresa implements Serializable {
     private String idEmpresaUsuario;
     private String categoria;

@@ -39,6 +39,11 @@ import com.guilhermeweber.wasteless.activity.model.Usuario;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Tela inicial da empresa: lista os produtos cadastrados por ela, permite removê-los
+ * e dá acesso ao cadastro de produtos, aos pedidos recebidos, às configurações e ao
+ * logout.
+ */
 public class EmpresaActivity extends AppCompatActivity {
     String contact = "+55 41 99844-2385";
     private FirebaseAuth auth;
@@ -209,6 +214,10 @@ public class EmpresaActivity extends AppCompatActivity {
         }
     }
 
+    /**
+     * Encerra a sessão do usuário no Firebase Authentication ({@code signOut()}) e
+     * volta para a {@link AutentificacaoActivity}.
+     */
     private void deslogarUsuario() {
         try {
             //desloga o usuario atual

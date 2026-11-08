@@ -19,6 +19,7 @@ import com.squareup.picasso.Picasso;
 
 import java.util.List;
 
+/** Adapter do RecyclerView que exibe a lista de empresas na tela inicial do cliente. */
 public class AdapterEmpresa extends RecyclerView.Adapter<AdapterEmpresa.MyViewHolder> {
 
     private List<Empresa> empresas;

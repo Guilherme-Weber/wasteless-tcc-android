@@ -35,6 +35,11 @@ import java.util.Collections;
 import java.util.Comparator;
 import java.util.List;
 
+/**
+ * Tela inicial do cliente: lista as empresas cadastradas e permite pesquisar por
+ * empresas e produtos. O menu dá acesso a favoritos, pedidos, configurações, ajuda
+ * (WhatsApp) e logout.
+ */
 public class HomeActivity extends AppCompatActivity {
     String contact = "+55 41 99844-2385";
     private FirebaseAuth auth;
@@ -258,6 +263,10 @@ public class HomeActivity extends AppCompatActivity {
         startActivity(new Intent(HomeActivity.this, ConfigUsuarioActivity.class));
     }
 
+    /**
+     * Encerra a sessão do usuário no Firebase Authentication ({@code signOut()}) e
+     * volta para a {@link AutentificacaoActivity}.
+     */
     private void deslogarUsuario() {
         try {
             //desloga o usuario atual

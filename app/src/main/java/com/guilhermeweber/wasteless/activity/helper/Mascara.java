@@ -4,6 +4,7 @@ import android.text.Editable;
 import android.text.TextWatcher;
 import android.widget.EditText;
 
+/** Utilitários para aplicar máscaras de digitação (CEP, telefone etc.) em campos de texto. */
 public abstract class Mascara {
     public static String MASCARA_CEP = "##.###-###";
     public static String MASCARA_TIME = "##:##";

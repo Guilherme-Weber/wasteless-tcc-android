@@ -55,6 +55,11 @@ import java.util.Locale;
 
 import dmax.dialog.SpotsDialog;
 
+/**
+ * Cardápio de uma empresa visto pelo cliente: lista os produtos, permite escolher
+ * quantidades, montar o carrinho, avaliar a empresa, favoritá-la e seguir para o
+ * pagamento.
+ */
 public class CardapioActivity extends AppCompatActivity {
     String contact = "+55 41 99844-2385";
     private RecyclerView recyclerProdutosCardapio, recyclerProdutosCardapioTeste;
@@ -697,6 +702,10 @@ public class CardapioActivity extends AppCompatActivity {
         startActivity(new Intent(this, ConfigUsuarioActivity.class));
     }
 
+    /**
+     * Encerra a sessão do usuário no Firebase Authentication ({@code signOut()}) e
+     * volta para a {@link AutentificacaoActivity}.
+     */
     private void deslogarUsuario() {
         try {
             //desloga o usuario atual

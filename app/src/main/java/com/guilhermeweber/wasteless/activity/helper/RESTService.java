@@ -6,6 +6,7 @@ import retrofit2.Call;
 import retrofit2.http.GET;
 import retrofit2.http.Path;
 
+/** Interface Retrofit para o webservice ViaCEP (https://viacep.com.br/). */
 public interface RESTService {
 
     //consultar CEP no webservice do ViaCEP
