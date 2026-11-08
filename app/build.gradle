@@ -53,7 +53,7 @@ dependencies {
     implementation 'com.google.firebase:firebase-messaging-directboot:24.0.0'
 
     //MaterialSearchView
-    implementation 'boxresin.android:materialsearchview:2.0.0'
+    implementation 'com.github.MiguelCatalan:MaterialSearchView:v1.2.0'
 
     //CircleImageView
     implementation 'de.hdodenhof:circleimageview:3.1.0'
@@ -78,7 +78,4 @@ dependencies {
     //input-mask-android
     implementation 'com.redmadrobot:input-mask-android:7.2.4'
     implementation 'org.jetbrains.kotlin:kotlin-stdlib:2.0.0'
-
-    //mercado pago
-    implementation "com.mercadopago.android.px:checkout:4.16.1"
 }

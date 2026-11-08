@@ -33,7 +33,7 @@ O resultado é menos desperdício de alimentos, receita adicional para os estabe
 - Cadastro e login com e-mail e senha
 - Listagem dos estabelecimentos cadastrados, com busca por nome ou bairro
 - Visualização do cardápio, das informações e do horário de retirada dos produtos
-- Carrinho de compras e pagamento integrado (Mercado Pago)
+- Carrinho de compras e tela de pagamento (cartão ou Pix, com pagamento simulado)
 - Histórico de pedidos
 - Estabelecimentos favoritos
 - Contato com o estabelecimento (e-mail, endereço e WhatsApp)
@@ -63,7 +63,7 @@ Demais telas em [`docs/screenshots`](docs/screenshots). Os protótipos iniciais 
 | Linguagem / IDE | Java 17, Android Studio |
 | Plataforma | Android (minSdk 26, targetSdk 34) |
 | Backend | Firebase Authentication, Realtime Database, Storage, Cloud Messaging e Analytics |
-| APIs externas | Mercado Pago (checkout), ViaCEP (consulta de endereço), Google Maps |
+| APIs externas | ViaCEP (consulta de endereço), Google Maps |
 | Bibliotecas | Retrofit 2, Picasso, MaterialSearchView, CircleImageView, CurrencyEditText, MaskEditText, input-mask-android, Spots-dialog |
 | Modelagem | Canva, Lucidchart |
 
