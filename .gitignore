@@ -16,3 +16,12 @@ local.properties
 
 # IDE
 .idea/
+
+# Ferramentas de IA e configurações locais do editor
+.agents/
+.claude/
+skills-lock.json
+CLAUDE.md
+AGENTS.md
+.vscode/
+desktop.ini
