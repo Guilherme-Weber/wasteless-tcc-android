@@ -25,9 +25,6 @@
         <meta-data
             android:name="com.google.firebase.messaging.default_notification_color"
             android:resource="@color/colorAccent" />
-        <meta-data
-            android:name="com.google.android.geo.API_KEY"
-            android:value="SUA_CHAVE_DO_GOOGLE_MAPS" />
 
         <activity
             android:name=".activity.activity.FavoritosActivity"

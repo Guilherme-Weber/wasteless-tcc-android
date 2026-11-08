@@ -103,7 +103,7 @@ git clone https://github.com/Guilherme-Weber/wasteless-tcc-android.git
 ```
 
 1. Abra o projeto no Android Studio e aguarde a sincronização do Gradle.
-2. O projeto usa o arquivo `app/google-services.json` do Firebase original. Para usar um backend próprio, crie um projeto no [Firebase Console](https://console.firebase.google.com/), habilite Authentication (e-mail/senha), Realtime Database e Storage, e substitua esse arquivo pelo gerado para o pacote `com.guilhermeweber.wasteless`.
+2. O arquivo de configuração do Firebase não fica no repositório. Crie um projeto no [Firebase Console](https://console.firebase.google.com/), habilite Authentication (e-mail/senha), Realtime Database e Storage, registre um app Android com o pacote `com.guilhermeweber.wasteless` e salve o `google-services.json` gerado em `app/`. O arquivo [`app/google-services.json.example`](app/google-services.json.example) mostra o formato esperado.
 3. Execute o módulo `app` em um dispositivo ou emulador.
 
 Ou, pela linha de comando:
