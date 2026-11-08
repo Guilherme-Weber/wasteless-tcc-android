@@ -67,52 +67,6 @@ Demais telas em [`docs/screenshots`](docs/screenshots). Os protótipos iniciais 
 | Bibliotecas | Retrofit 2, Picasso, MaterialSearchView, CircleImageView, CurrencyEditText, MaskEditText, input-mask-android, Spots-dialog |
 | Modelagem | Canva, Lucidchart |
 
-## Modelagem
-
-### Requisitos funcionais
-
-| ID | Descrição |
-|---|---|
-| RF01 | Permitir que usuários e empresas se cadastrem e realizem login. |
-| RF02 | Exibir a lista de alimentos disponíveis para pedido. |
-| RF04 | Permitir selecionar itens, adicioná-los ao carrinho, escolher a forma de pagamento e efetuar o pedido. |
-| RF05 | Disponibilizar o e-mail e o endereço da empresa ao cliente. |
-| RF06 | Permitir visualizar os estabelecimentos cadastrados. |
-| RF07 | Permitir visualizar o histórico de pedidos. |
-| RF08 | Permitir visualizar o horário de retirada definido pelo estabelecimento. |
-| RF09 | Permitir marcar estabelecimentos como favoritos. |
-| RF10 | Permitir buscar por estabelecimento ou por bairro. |
-| RF11 | O estabelecimento confirma o pedido realizado pelo usuário. |
-| RF12 | O estabelecimento cadastra, gerencia e modifica seu cardápio. |
-
-### Requisitos não funcionais
-
-| ID | Descrição |
-|---|---|
-| RNF01 | Back-end desenvolvido em Java. |
-| RNF02 | Banco de dados Firebase. |
-| RNF03 | IDE Android Studio. |
-| RNF04 | O sistema deve estar conectado à internet. |
-| RNF05 | Recursos de localização para encontrar estabelecimentos próximos. |
-| RNF06 | Integração com serviços externos, como plataformas de pagamento. |
-
-### Regras de negócio
-
-| ID | Descrição |
-|---|---|
-| RN01 | O mesmo e-mail não pode ser usado para cadastro de cliente e de empresa. |
-| RN02 | Os usuários reservam produtos antes de retirá-los pessoalmente. |
-| RN03 | Canais de comunicação eficazes entre usuários e estabelecimentos. |
-| RN04 | Integração com serviços de pagamento online seguros (crédito, débito, entre outros). |
-
-### Diagramas
-
-| Casos de uso | Estrutura do banco de dados (NoSQL) |
-|:---:|:---:|
-| <img src="docs/diagramas/casos-de-uso.png" width="420"> | <img src="docs/diagramas/arvore-banco-de-dados.png" width="380"> |
-
-O modelo de negócio foi definido com o [Business Model Canvas](docs/diagramas/business-model-canvas.jpg).
-
 ## Estrutura do repositório
 
 ```
