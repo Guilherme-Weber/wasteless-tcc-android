@@ -1,128 +1,140 @@
-<p align="center">
-  <img src="docs/logo.png" alt="WasteLess" width="180">
-</p>
+<div align="center">
+  <img src="docs/logo.png" alt="Logo do WasteLess" width="160" />
+  <h1>WasteLess</h1>
+  <p><strong>Aplicativo Android em Java com Firebase que conecta panificadoras e padarias a consumidores para a venda de produtos excedentes a preços reduzidos.</strong></p>
 
-<h1 align="center">WasteLess</h1>
+  <p>
+    <a href="https://github.com/Guilherme-Weber/wasteless-tcc-android/releases/latest"><img src="https://img.shields.io/github/v/release/Guilherme-Weber/wasteless-tcc-android?style=flat-square&label=vers%C3%A3o" alt="Última versão" /></a>
+    <img src="https://img.shields.io/badge/Android-8.0%2B%20(API%2026%E2%80%9334)-3DDC84?style=flat-square" alt="Android 8.0+" />
+    <img src="https://img.shields.io/badge/Java-17-007396?style=flat-square" alt="Java 17" />
+    <img src="https://img.shields.io/badge/Firebase-Auth%20%7C%20RTDB%20%7C%20Storage%20%7C%20FCM-FFCA28?style=flat-square" alt="Firebase" />
+    <img src="https://img.shields.io/badge/UNIFACEAR-TCC%20(2023)-2E7D32?style=flat-square" alt="UNIFACEAR TCC 2023" />
+  </p>
+</div>
 
-<p align="center">
-  Aplicativo Android que conecta panificadoras e padarias a consumidores para a venda de produtos excedentes a preços reduzidos.
-</p>
+Desenvolvido como Trabalho de Conclusão de Curso (TCC) em Sistemas de Informação no Centro Universitário UNIFACEAR (2023), o WasteLess permite que panificadoras anunciem excedentes diários em pacotes (*bags*) com preço reduzido e horário de retirada definido, enquanto clientes pesquisam estabelecimentos por nome ou bairro, montam o carrinho e acompanham seus pedidos. A base soma 29 arquivos Java (5.714 linhas), 14 `Activities`, 19 layouts XML, 10 menus e integração com Firebase (Auth, Realtime Database, Storage, Messaging e Analytics) e ViaCEP, empacotados no APK `WasteLess-v1.0.1.apk` (`8,21 MiB`).
 
-<p align="center">
-  <img src="https://img.shields.io/badge/Android-8.0%2B-3DDC84?logo=android&logoColor=white" alt="Android 8.0+">
-  <img src="https://img.shields.io/badge/Java-17-007396?logo=openjdk&logoColor=white" alt="Java 17">
-  <img src="https://img.shields.io/badge/Firebase-Backend-FFCA28?logo=firebase&logoColor=black" alt="Firebase">
-  <img src="https://img.shields.io/badge/versão-1.0.1-informational" alt="Versão 1.0.1">
-</p>
-
----
-
-## Sobre o projeto
-
-Trabalho de Conclusão de Curso (TCC) do curso de **Sistemas de Informação** do Centro Universitário **UNIFACEAR**.
-
-Panificadoras e padarias lidam diariamente com produtos que não podem mais ser comercializados no dia seguinte e, por questões legais, também não podem ser doados, o que gera desperdício e perda de receita. O **WasteLess** propõe uma solução: os estabelecimentos anunciam seus excedentes em "pacotes" (*bags*) a preços reduzidos, e os clientes consultam a disponibilidade, fazem pedidos e retiram os produtos no horário definido pelo estabelecimento.
-
-O resultado é menos desperdício de alimentos, receita adicional para os estabelecimentos e produtos mais acessíveis para os consumidores.
-
-📄 O artigo completo está disponível em [`docs/artigo-tcc-wasteless.docx`](docs/artigo-tcc-wasteless.docx).
-
-## Funcionalidades
-
-**Cliente**
-- Cadastro e login com e-mail e senha
-- Listagem dos estabelecimentos cadastrados, com busca por nome ou bairro
-- Visualização do cardápio, das informações e do horário de retirada dos produtos
-- Carrinho de compras e tela de pagamento (cartão ou Pix, com pagamento simulado)
-- Histórico de pedidos
-- Estabelecimentos favoritos
-- Contato com o estabelecimento (e-mail, endereço e WhatsApp)
-
-**Empresa**
-- Cadastro com preenchimento automático de endereço via CEP (ViaCEP) e chave Pix
-- Cadastro, edição e remoção de produtos (nome, descrição, tipo, tamanho do pacote, preço, horário de retirada e imagem)
-- Recebimento e confirmação de pedidos
-- Configuração do perfil e da imagem exibida aos clientes
-
-## Screenshots
+## Telas do aplicativo
 
 | Login | Home (cliente) | Cardápio | Carrinho |
-|:---:|:---:|:---:|:---:|
-| <img src="docs/screenshots/01-login.png" width="180"> | <img src="docs/screenshots/04-home-cliente.png" width="180"> | <img src="docs/screenshots/06-cardapio.png" width="180"> | <img src="docs/screenshots/07-carrinho.png" width="180"> |
+| :---: | :---: | :---: | :---: |
+| <img src="docs/screenshots/01-login.png" alt="Tela de login do WasteLess" width="180" /> | <img src="docs/screenshots/04-home-cliente.png" alt="Tela inicial do cliente" width="180" /> | <img src="docs/screenshots/06-cardapio.png" alt="Cardápio da panificadora" width="180" /> | <img src="docs/screenshots/07-carrinho.png" alt="Carrinho de compras" width="180" /> |
 
-| Cadastro | Home (empresa) | Cadastro de produto | Configurações |
-|:---:|:---:|:---:|:---:|
-| <img src="docs/screenshots/02-cadastro-usuario.png" width="180"> | <img src="docs/screenshots/08-home-empresa.png" width="180"> | <img src="docs/screenshots/09-cadastro-produto.png" width="180"> | <img src="docs/screenshots/11-config-empresa.png" width="180"> |
+<details>
+<summary><strong>Mais capturas de tela: cadastro, perfil empresa, cadastro de produto e configurações</strong></summary>
 
-Demais telas em [`docs/screenshots`](docs/screenshots). Os protótipos iniciais estão em [`docs/prototipos`](docs/prototipos).
+| Cadastro | Endereço (empresa) | Menu do cliente | Home (empresa) |
+| :---: | :---: | :---: | :---: |
+| <img src="docs/screenshots/02-cadastro-usuario.png" alt="Cadastro de usuário" width="180" /> | <img src="docs/screenshots/03-cadastro-endereco-empresa.png" alt="Cadastro de endereço da empresa" width="180" /> | <img src="docs/screenshots/05-home-cliente-menu.png" alt="Menu lateral do cliente" width="180" /> | <img src="docs/screenshots/08-home-empresa.png" alt="Tela inicial da empresa" width="180" /> |
+
+| Cadastro de produto | Configuração (cliente) | Configuração (empresa) |
+| :---: | :---: | :---: |
+| <img src="docs/screenshots/09-cadastro-produto.png" alt="Cadastro de produto pela empresa" width="180" /> | <img src="docs/screenshots/10-config-usuario.png" alt="Configurações do cliente" width="180" /> | <img src="docs/screenshots/11-config-empresa.png" alt="Configurações da empresa" width="180" /> |
+
+Os protótipos iniciais de interface criados no Canva permanecem disponíveis em [docs/prototipos/](docs/prototipos/).
+
+</details>
+
+## Proposta e comparativo de mercado
+
+Panificadoras e padarias acumulam excedentes diários que perdem janela comercial no dia seguinte e enfrentam restrições sanitárias para doação. No estudo de concorrência do TCC ([docs/requisitos.md](docs/requisitos.md)), o WasteLess foi posicionado especificamente para panificadoras com transparência sobre os itens ofertados:
+
+| Critério | WasteLess | B4Waste | Food To Save | Refood |
+| --- | --- | --- | --- | --- |
+| Segmento principal | Panificadoras e padarias | Supermercados e hortifrutis | Padarias, restaurantes, hotéis e mercados | Restaurantes |
+| Visibilidade do conteúdo do pacote | Exibe nome, descrição, tipo e tamanho do pacote | Produtos próximos ao vencimento | Sacola surpresa (conteúdo oculto) | Informa apenas tipo de proteína |
+| Retirada e contato | Horário de retirada, e-mail, endereço e WhatsApp | Retirada ou entrega | Retirada ou entrega | Retirada ou entrega |
+| Pagamento na versão TCC | Cartão ou Pix simulado no app | Gateway integrado | Gateway integrado | Gateway integrado |
+
+## Funcionalidades por perfil
+
+| Perfil (`usuarios/{uid}/tipo`) | Capacidades implementadas |
+| --- | --- |
+| **Cliente (`"U"`)** | Cadastro e login com Firebase Authentication; listagem de estabelecimentos com busca por nome ou bairro (`HomeActivity`); visualização de cardápio e horário de retirada (`CardapioActivity`); carrinho e pagamento simulado em cartão ou Pix (`PagamentoActivity`); histórico de pedidos (`PedidoUsuarioActivity`); estabelecimentos favoritos (`FavoritosActivity`); contato por e-mail, endereço e WhatsApp; edição de perfil e foto (`ConfigUsuarioActivity`) |
+| **Empresa (`"E"`)** | Cadastro com preenchimento automático de endereço via ViaCEP e chave Pix (`CadastroEnderecoActivity`); cadastro, edição e remoção de produtos com nome, descrição, tipo, tamanho do pacote, preço, janela de retirada e imagem (`NovoProdutoEmpresaActivity` e `EmpresaActivity`); recebimento e confirmação de pedidos (`PedidoActivity`); edição do perfil público e foto da loja (`ConfigEmpresaActivity`) |
+
+## Requisitos
+
+| Componente | Requisito | Observações |
+| --- | --- | --- |
+| Dispositivo / Emulador | Android 8.0 (API 26) ou superior | `compileSdk 34`, `targetSdk 34`, `buildToolsVersion '35.0.0 rc3'`. |
+| IDE / JDK | Android Studio e JDK 17 | Compatibilidade configurada em `JavaVersion.VERSION_17`. |
+| Backend Firebase | Projeto próprio no Firebase Console | Requer Authentication (e-mail/senha), Realtime Database e Storage configurados via `app/google-services.json`. |
+
+## Instalação e compilação
+
+### APK pronto (demonstração)
+
+Baixe `WasteLess-v1.0.1.apk` (`8,21 MiB`) na página de [Releases](https://github.com/Guilherme-Weber/wasteless-tcc-android/releases/latest). O pacote é assinado com a chave de debug e requer permissão para instalar aplicativos de fontes desconhecidas.
+
+### Compilação a partir do código-fonte
+
+```powershell
+git clone https://github.com/Guilherme-Weber/wasteless-tcc-android.git
+cd wasteless-tcc-android
+```
+
+1. Crie um projeto no [Firebase Console](https://console.firebase.google.com/), ative **Authentication** (provedor E-mail/Senha), **Realtime Database** e **Storage**.
+2. Registre um aplicativo Android com o pacote `com.guilhermeweber.wasteless`, baixe o `google-services.json` e salve em `app/google-services.json` (use [app/google-services.json.example](app/google-services.json.example) como referência; o arquivo real fica fora do versionamento).
+3. Abra o projeto no Android Studio ou compile o APK pelo terminal:
+
+```powershell
+.\gradlew.bat assembleDebug
+```
 
 ## Tecnologias
 
-| Categoria | Ferramentas |
-|---|---|
-| Linguagem / IDE | Java 17, Android Studio |
-| Plataforma | Android (minSdk 26, targetSdk 34) |
-| Backend | Firebase Authentication, Realtime Database, Storage, Cloud Messaging e Analytics |
-| APIs externas | ViaCEP (consulta de endereço), Google Maps |
-| Bibliotecas | Retrofit 2, Picasso, MaterialSearchView, CircleImageView, CurrencyEditText, MaskEditText, input-mask-android, Spots-dialog |
-| Modelagem | Canva, Lucidchart |
+| Categoria | Bibliotecas e versões (`app/build.gradle`) |
+| --- | --- |
+| Plataforma e linguagem | Java 17, AndroidX AppCompat `1.7.0`, Material Components `1.12.0`, ConstraintLayout `2.1.4`, CardView `1.0.0` |
+| Backend Firebase | Firebase BoM `33.1.2`: Auth `23.0.0`, Realtime Database `21.0.0`, Storage `21.0.0`, Messaging `24.0.0`, Analytics `22.0.2` |
+| Rede, imagens e mapas | Retrofit `2.11.0` + `converter-gson:2.11.0` (ViaCEP), Picasso `2.71828`, Google Play Services Maps `19.0.0` |
+| Componentes de UI | MaterialSearchView `v1.2.0`, CircleImageView `3.1.0`, CurrencyEditText `2.0.2`, MaskEditText `1.1.1`, `input-mask-android:7.2.4`, `spots-dialog:1.1` |
+
+## Documentação
+
+| Documento | Conteúdo |
+| --- | --- |
+| [docs/arquitetura.md](docs/arquitetura.md) | Arquitetura Android + Firebase + ViaCEP, inventário das 14 `Activities`, fluxo de pedidos e pontos de atenção técnicos |
+| [docs/autenticacao.md](docs/autenticacao.md) | Fluxo detalhado de login, cadastro em duas etapas, redirecionamento por perfil, exceções do Firebase e pontos de atenção |
+| [docs/modelo-de-dados.md](docs/modelo-de-dados.md) | Estrutura NoSQL em árvore do Firebase Realtime Database (`usuarios`, `empresa`, `produto`, `pedido*`, `empresasFavoritas`) e Firebase Storage |
+| [docs/requisitos.md](docs/requisitos.md) | Síntese do TCC: comparativo de mercado, requisitos (RF01–RF12, RNF01–RNF06), regras de negócio (RN01–RN04) e rastreabilidade |
+| [docs/artigo-tcc-wasteless.docx](docs/artigo-tcc-wasteless.docx) | Artigo original do TCC completo (UNIFACEAR, 2023) |
+| [docs/apresentacao-wasteless.pptx](docs/apresentacao-wasteless.pptx) | Apresentação inicial do projeto |
+| [docs/business-model-canvas.pdf](docs/business-model-canvas.pdf) | Business Model Canvas em PDF (também em [docs/diagramas/](docs/diagramas/)) |
 
 ## Estrutura do repositório
 
-```
+```text
 wasteless-tcc-android/
-├── app/                            # Módulo Android
-│   └── src/main/java/com/guilhermeweber/wasteless/activity/
-│       ├── activity/               # Telas (Activities)
-│       ├── adapter/                # Adapters dos RecyclerViews
-│       ├── helper/                 # Firebase, permissões, máscaras, Retrofit (ViaCEP)
-│       ├── listener/               # Listeners de clique
-│       └── model/                  # Modelos (Usuario, Empresa, Produto, Pedido...)
+├── app/
+│   ├── google-services.json.example            Modelo do arquivo de configuração do Firebase
+│   └── src/main/
+│       ├── java/com/guilhermeweber/wasteless/activity/
+│       │   ├── activity/                       14 Activities (fluxo de entrada, cliente e empresa)
+│       │   ├── adapter/                        3 Adapters de RecyclerView (Empresa, Produto, Pedido)
+│       │   ├── helper/                         ConfigFirebase, Mascara, MyFirebaseMessagingService, Permissoes, RESTService
+│       │   ├── listener/                       RecyclerItemClickListener
+│       │   └── model/                          6 modelos (Usuario, Empresa, Produto, Pedido, ItemPedido, CEP)
+│       ├── res/                                19 layouts XML, 10 menus XML, drawables e ícones
+│       └── AndroidManifest.xml
 ├── docs/
-│   ├── artigo-tcc-wasteless.docx   # Artigo do TCC
-│   ├── autenticacao.md             # Fluxo de login, cadastro e sessão
-│   ├── apresentacao-wasteless.pptx # Apresentação inicial
-│   ├── business-model-canvas.pdf
-│   ├── diagramas/                  # Casos de uso, árvore do banco e BM Canvas
-│   ├── prototipos/                 # Protótipos iniciais (Canva)
-│   └── screenshots/                # Telas do aplicativo
+│   ├── arquitetura.md                          Arquitetura, Activities e integrações
+│   ├── autenticacao.md                         Fluxo de autenticação e sessão (preservado)
+│   ├── modelo-de-dados.md                      Árvore NoSQL do Realtime Database e Storage
+│   ├── requisitos.md                           Requisitos, concorrência e rastreabilidade
+│   ├── artigo-tcc-wasteless.docx               Artigo completo do TCC (UNIFACEAR, 2023)
+│   ├── apresentacao-wasteless.pptx             Slides originais
+│   ├── business-model-canvas.pdf               Business Model Canvas original
+│   ├── diagramas/                              Casos de uso, árvore do banco e BM Canvas
+│   ├── prototipos/                             9 telas de protótipo (Canva)
+│   └── screenshots/                            11 capturas reais do aplicativo
 ├── build.gradle
-└── settings.gradle
+└── README.md
 ```
 
-## Download
+## Créditos acadêmicos
 
-O APK pronto para instalação está na página de [Releases](https://github.com/Guilherme-Weber/wasteless-tcc-android/releases). Ele é assinado com a chave de debug e serve para demonstração; é preciso permitir a instalação de apps de fontes desconhecidas.
-
-## Como executar
-
-**Pré-requisitos:** Android Studio (versão recente), JDK 17 e um dispositivo ou emulador com Android 8.0 (API 26) ou superior.
-
-```bash
-git clone https://github.com/Guilherme-Weber/wasteless-tcc-android.git
-```
-
-1. Abra o projeto no Android Studio e aguarde a sincronização do Gradle.
-2. O arquivo de configuração do Firebase não fica no repositório. Crie um projeto no [Firebase Console](https://console.firebase.google.com/), habilite Authentication (e-mail/senha), Realtime Database e Storage, registre um app Android com o pacote `com.guilhermeweber.wasteless` e salve o `google-services.json` gerado em `app/`. O arquivo [`app/google-services.json.example`](app/google-services.json.example) mostra o formato esperado.
-3. Execute o módulo `app` em um dispositivo ou emulador.
-
-Ou, pela linha de comando:
-
-```bash
-./gradlew assembleDebug
-```
-
-## Documentação do código
-
-As classes do aplicativo têm comentários Javadoc, com destaque para o fluxo de autenticação (`ConfigFirebase`, `Usuario`, `SplashActivity`, `AutentificacaoActivity` e as telas de cadastro). O funcionamento do login, do cadastro, da sessão e do logout está descrito em [`docs/autenticacao.md`](docs/autenticacao.md).
-
-## Autores
-
-- **Francyane Bárbara de Campos Viana**: graduanda em Sistemas de Informação (UNIFACEAR)
-- **Guilherme da Luz Weber**: graduando em Sistemas de Informação (UNIFACEAR)
-
-**Orientador:** Prof. Rafael do Carmo Kerneski (UNIFACEAR)
-
----
-
-<sub>Projeto acadêmico desenvolvido em 2023 como Trabalho de Conclusão de Curso.</sub>
+- **Autores:** Francyane Bárbara de Campos Viana e Guilherme da Luz Weber (Sistemas de Informação)
+- **Orientador:** Prof. Rafael do Carmo Kerneski
+- **Instituição:** Centro Universitário UNIFACEAR — Trabalho de Conclusão de Curso (2023)
